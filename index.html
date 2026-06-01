@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Easy Reviewer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">ER</div>
+          <div>
+            <h1>Easy Reviewer</h1>
+            <p id="paperMeta">Load a PDF to start annotating.</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="button primary">
+            <input id="pdfInput" type="file" accept="application/pdf" />
+            Load PDF
+          </label>
+          <div class="zoom-group" aria-label="Zoom controls">
+            <button id="zoomOutBtn" class="button icon-only" disabled title="Zoom out">-</button>
+            <button id="fitWidthBtn" class="button" disabled>Fit Width</button>
+            <button id="zoomInBtn" class="button icon-only" disabled title="Zoom in">+</button>
+            <span id="zoomLabel" class="zoom-label">100%</span>
+          </div>
+          <button id="redetectBtn" class="button" disabled>Detect Sections</button>
+          <button id="exportBtn" class="button accent" disabled>Export Markdown</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel sections-panel" aria-label="Sections">
+          <div class="panel-header">
+            <div>
+              <h2>Sections</h2>
+              <p>Start page controls grouping.</p>
+            </div>
+            <button id="addSectionBtn" class="icon-button" title="Add section" disabled>+</button>
+          </div>
+          <div id="sectionsList" class="sections-list"></div>
+        </aside>
+
+        <section class="reader-area" aria-label="PDF reader">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-title">Drop into review mode</div>
+            <p>Open a paper, select text in the rendered PDF, then attach a reviewer note.</p>
+          </div>
+          <div id="viewer" class="viewer"></div>
+        </section>
+
+        <aside class="panel notes-panel" aria-label="Annotations">
+          <div class="panel-header">
+            <div>
+              <h2>Annotations</h2>
+              <p id="annotationCount">0 notes</p>
+            </div>
+          </div>
+          <div id="annotationsList" class="annotations-list"></div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="annotationPopover" class="popover" hidden>
+      <div class="popover-label">Selected text</div>
+      <div id="selectionPreview" class="selection-preview"></div>
+      <label class="field">
+        <span>Comment</span>
+        <textarea id="commentInput" rows="4" placeholder="What should future-you remember here?"></textarea>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Type</span>
+          <select id="typeInput">
+            <option value="question">Question</option>
+            <option value="concern">Concern</option>
+            <option value="strength">Strength</option>
+            <option value="note">Note</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Section</span>
+          <select id="sectionInput"></select>
+        </label>
+      </div>
+      <div class="popover-actions">
+        <button id="cancelAnnotationBtn" class="button">Cancel</button>
+        <button id="saveAnnotationBtn" class="button primary">Save</button>
+      </div>
+    </div>
+
+    <dialog id="exportDialog" class="export-dialog">
+      <form method="dialog" class="dialog-shell">
+        <div class="dialog-header">
+          <div>
+            <h2>Markdown Export</h2>
+            <p>Grouped by the section assigned to each annotation.</p>
+          </div>
+          <button class="icon-button" value="cancel" title="Close">x</button>
+        </div>
+        <textarea id="exportOutput" spellcheck="false"></textarea>
+        <div class="dialog-actions">
+          <button id="copyExportBtn" type="button" class="button">Copy</button>
+          <button id="downloadExportBtn" type="button" class="button accent">Download .md</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

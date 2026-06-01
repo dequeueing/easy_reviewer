@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+
+node_modules/
+dist/
+coverage/
+
+*.log
+*.tmp
+
+# Avoid accidentally committing private papers or local screenshots.
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp

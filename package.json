@@ -1,0 +1,26 @@
+{
+  "name": "easy-reviewer",
+  "version": "0.1.0",
+  "description": "Browser-based PDF reviewer for annotating academic papers and exporting section-grouped Markdown notes.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/dequeueing/easy_reviewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dequeueing/easy_reviewer/issues"
+  },
+  "homepage": "https://github.com/dequeueing/easy_reviewer#readme",
+  "keywords": [
+    "pdf",
+    "paper-review",
+    "annotations",
+    "markdown",
+    "reviewer"
+  ],
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "check": "node --check app.js"
+  }
+}
